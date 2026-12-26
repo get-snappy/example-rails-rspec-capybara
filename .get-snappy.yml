@@ -1,0 +1,4 @@
+test_command: "bundle exec rspec"
+browsers:
+  - "chrome"
+local_dist_dir: "public"

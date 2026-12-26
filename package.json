@@ -1,0 +1,12 @@
+{
+  "name": "snappy-example-rails-rspec-capybara",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "snappy": "RAILS_ENV=test bundle exec rails assets:precompile && get-snappy snapshot-run",
+    "snappy:dry-run": "RAILS_ENV=test bundle exec rails assets:precompile && get-snappy snapshot-run --dry-run --check-flaky --out .snappy-dry-run"
+  },
+  "devDependencies": {
+    "@get-snappy/cli": "^0.9.1"
+  }
+}

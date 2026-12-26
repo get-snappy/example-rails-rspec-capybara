@@ -1,0 +1,42 @@
+<main class="container">
+  <header class="header">
+    <div>
+      <h1>Release Visual Checks</h1>
+      <p class="subtitle">Rails 8 + RSpec + Capybara + ViewComponent example for Get Snappy.</p>
+    </div>
+
+    <%= form_with url: releases_path, method: :get, local: true, class: "filter-form" do %>
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="all" <%= "selected" if @status_filter.empty? || @status_filter == "all" %>>All</option>
+        <option value="approved" <%= "selected" if @status_filter == "approved" %>>Approved</option>
+        <option value="pending" <%= "selected" if @status_filter == "pending" %>>Pending</option>
+        <option value="failed" <%= "selected" if @status_filter == "failed" %>>Failed</option>
+      </select>
+      <button type="submit">Filter</button>
+    <% end %>
+  </header>
+
+  <section class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Release</th>
+          <th>Branch</th>
+          <th>Snapshots</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @releases.each do |release| %>
+          <tr>
+            <td><strong><%= release[:version] %></strong></td>
+            <td><code><%= release[:branch] %></code></td>
+            <td><%= release[:snapshots] %></td>
+            <td><%= render(StatusBadgeComponent.new(status: release[:status])) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+</main>
